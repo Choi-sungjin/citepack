@@ -1,0 +1,26 @@
+name: CitePack Weekly AI Search Gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Deployed public URL to audit (e.g. https://citepack.your-subdomain.workers.dev)"
+        required: true
+      min_score:
+        description: "Minimum AI Search Readiness score required (0-100)"
+        required: false
+        default: "85"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=@citepack/engine && npm run build --workspace=citepack
+      - name: Run CitePack AI Search Readiness Gate
+        run: node packages/cli/dist/index.js check "${{ inputs.target_url }}" --min-score "${{ inputs.min_score }}"

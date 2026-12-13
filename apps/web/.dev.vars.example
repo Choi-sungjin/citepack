@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local wrangler dev testing (never commit real secrets)
+POLAR_API_BASE=https://sandbox-api.polar.sh
+POLAR_ORG_ID=your-polar-org-uuid
+POLAR_MAKER_BENEFIT_ID=your-maker-license-benefit-uuid
+POLAR_AGENCY_BENEFIT_ID=your-agency-license-benefit-uuid
+POLAR_MAKER_CHECKOUT_URL=https://sandbox.polar.sh/checkout/your-maker-link
+POLAR_AGENCY_CHECKOUT_URL=https://sandbox.polar.sh/checkout/your-agency-link
+ENABLE_DEV_DEMO=true

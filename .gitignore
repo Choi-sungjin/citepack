@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+
+# Local internal launch/outreach playbooks (keep private on local machine)
+docs/GTM_PLAYBOOK.md
+docs/LAUNCH_KIT.md
+docs/OUTREACH_20_AUDITS.md
+docs/OUTREACH_20_AUDITS.csv
+scripts/outreach-audit.mjs
+

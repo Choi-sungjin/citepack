@@ -1,0 +1,34 @@
+{
+  "name": "citepack",
+  "version": "1.0.0",
+  "description": "Deterministic AI Search Readiness (GEO/AEO) & llms.txt Auditor + Fix Pack CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "citepack": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "llms-txt",
+    "geo",
+    "aeo",
+    "ai-search",
+    "seo",
+    "robots-txt",
+    "audit",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@citepack/engine": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29"
+  }
+}

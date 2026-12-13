@@ -1,0 +1,23 @@
+{
+  "name": "citepack-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@citepack/web",
+    "dev:worker": "npm run dev:worker --workspace=@citepack/web",
+    "build": "npm run build --workspace=@citepack/engine && npm run build --workspace=citepack && npm run build --workspace=@citepack/web",
+    "typecheck": "npm run typecheck --workspace=@citepack/engine && npm run typecheck --workspace=citepack && npm run typecheck --workspace=@citepack/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deploy": "npm run build && npm run deploy --workspace=@citepack/web"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
